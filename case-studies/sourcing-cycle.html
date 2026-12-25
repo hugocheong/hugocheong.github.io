@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Every department agrees. The solver is the last one I have to convince · Hugo Cheong</title>
+	<meta name="description" content="A plain explanation of a planning cycle that turns agreed business decisions into rules an optimisation model can solve: align, translate, run, check, deliver.">
+	<link rel="canonical" href="https://hugocheong.github.io/case-studies/sourcing-cycle.html">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#222221" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://hugocheong.github.io/case-studies/sourcing-cycle.html">
+	<meta property="og:title" content="Every department agrees. The solver is the last one I have to convince.">
+	<meta property="og:description" content="A plain explanation of the process I run. Read this first if the other case studies need context.">
+	<meta property="og:image" content="https://hugocheong.github.io/images/og.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Hugo Cheong, Business Process Analyst in semiconductor operations, Singapore. The cheapest sourcing plan isn't always one the business can run.">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+	<script>(function(r){r.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t)}catch(e){}try{if("IntersectionObserver"in window&&matchMedia("(prefers-reduced-motion: no-preference)").matches){r.classList.add("motion");setTimeout(function(){if(!window.revealReady)r.classList.remove("motion")},3000)}}catch(e){}})(document.documentElement)</script>
+	<link rel="stylesheet" href="../assets/css/site.css">
+	<script src="../assets/js/theme.js" defer></script>
+	<script src="../assets/js/reveal.js" defer></script>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<header class="site-header">
+		<div class="wrap">
+			<a class="site-name" href="../index.html">Hugo Cheong</a>
+			<nav class="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="../index.html#experience">Experience</a></li>
+					<li><a href="../index.html#about">About</a></li>
+					<li><a href="../index.html#case-studies" aria-current="true">Case studies</a></li>
+					<li><a class="button primary" href="mailto:hugocheongjk@gmail.com">Email me</a></li>
+				</ul>
+			</nav>
+			<!-- Sun and moon icons: Phosphor Icons, regular weight (phosphoricons.com, MIT licence) -->
+			<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
+				<svg class="icon icon-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>
+				<svg class="icon icon-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
+			</button>
+		</div>
+	</header>
+
+	<main id="main" class="wrap">
+		<article class="article">
+			<header class="article-head fade-in">
+				<p class="crumbs"><a href="../index.html#case-studies"><span aria-hidden="true">←</span>Case studies</a><span aria-hidden="true">·</span><span>Process</span></p>
+				<h1>Every department agrees. The solver is the last one I have to convince.</h1>
+				<p class="dek">How decisions agreed in a meeting become rules an optimisation model can solve, and why a run that succeeds still gets checked.</p>
+			</header>
+
+			<div class="prose">
+				<p><strong>Why it exists.</strong> A cost-minimising model can only plan within the rules it's given. Those rules start as decisions people agree on, so someone has to turn them into something the model can read, run it, and check what comes out. That's the part I do. A full cycle starts from fresh decisions, and shorter cycles in between reuse the agreed rules with updated inputs.</p>
+
+				<h2>The cycle</h2>
+
+				<figure class="figure">
+					<svg class="diagram cycle" viewBox="0 0 440 320" role="img" aria-labelledby="cycle-title cycle-desc" data-reveal>
+						<title id="cycle-title">The sourcing cycle</title>
+						<desc id="cycle-desc">Five steps in a loop: Align, Translate, Run, Check, Deliver, then back to Align. The shorter cycle takes a shortcut from Deliver straight back to Translate, skipping Align.</desc>
+
+						<circle class="ring" cx="220" cy="172" r="135" pathLength="1" transform="rotate(-90 220 172)"/>
+
+						<!-- once drawn, a token travels the loop once, passing under each step -->
+						<circle class="token orbit" cx="220" cy="37" r="5"/>
+
+						<!-- direction of travel, clockwise -->
+						<path class="chev fade" style="--i:0.64" d="M-3.5 -5 L2.5 0 L-3.5 5" transform="translate(299.35 62.78) rotate(36)"/>
+						<path class="chev fade" style="--i:1.91" d="M-3.5 -5 L2.5 0 L-3.5 5" transform="translate(348.39 213.72) rotate(108)"/>
+						<path class="chev fade" style="--i:3.18" d="M-3.5 -5 L2.5 0 L-3.5 5" transform="translate(220 307) rotate(180)"/>
+						<path class="chev fade" style="--i:4.45" d="M-3.5 -5 L2.5 0 L-3.5 5" transform="translate(91.61 213.72) rotate(252)"/>
+						<path class="chev fade" style="--i:5.73" d="M-3.5 -5 L2.5 0 L-3.5 5" transform="translate(140.65 62.78) rotate(324)"/>
+
+						<!-- shorter-cycle shortcut: Deliver back to Translate -->
+						<g class="step" style="--i:5.9">
+							<line class="chord" x1="153" y1="130.3" x2="283" y2="130.3"/>
+							<path class="chord-head" d="M-4 -5.5 L2 0 L-4 5.5" transform="translate(285 130.3)"/>
+							<text class="chord-label" x="220" y="119" text-anchor="middle">Shorter</text>
+						</g>
+
+						<g class="node step" style="--i:0">
+							<rect x="162" y="19" width="116" height="36" rx="18"/>
+							<text x="220" y="42" text-anchor="middle"><tspan class="num">1</tspan><tspan class="label" dx="7">Align</tspan></text>
+						</g>
+						<g class="node step" style="--i:1.27">
+							<rect x="290.4" y="112.3" width="116" height="36" rx="18"/>
+							<text x="348.4" y="135.3" text-anchor="middle"><tspan class="num">2</tspan><tspan class="label" dx="7">Translate</tspan></text>
+						</g>
+						<g class="node step" style="--i:2.55">
+							<rect x="241.4" y="263.2" width="116" height="36" rx="18"/>
+							<text x="299.4" y="286.2" text-anchor="middle"><tspan class="num">3</tspan><tspan class="label" dx="7">Run</tspan></text>
+						</g>
+						<g class="node step" style="--i:3.82">
+							<rect x="82.6" y="263.2" width="116" height="36" rx="18"/>
+							<text x="140.6" y="286.2" text-anchor="middle"><tspan class="num">4</tspan><tspan class="label" dx="7">Check</tspan></text>
+						</g>
+						<g class="node step" style="--i:5.09">
+							<rect x="33.6" y="112.3" width="116" height="36" rx="18"/>
+							<text x="91.6" y="135.3" text-anchor="middle"><tspan class="num">5</tspan><tspan class="label" dx="7">Deliver</tspan></text>
+						</g>
+					</svg>
+					<figcaption>
+						<ul class="legend">
+							<li><span class="key solid" aria-hidden="true"></span>Full cycle: all five steps, starting from fresh decisions</li>
+							<li><span class="key dashed" aria-hidden="true"></span>Shorter cycle: reuses the agreed rules, so it skips Align</li>
+						</ul>
+					</figcaption>
+				</figure>
+
+				<ol>
+					<li><strong>Align.</strong> The people who own each part of the business agree on the rules the plan has to follow. They settle disagreements among themselves. My job in the room is narrower: say whether what they've agreed can actually be built into the model, and bring back the open items from last time.</li>
+					<li><strong>Translate.</strong> I turn decisions written in ordinary language into requirements the model can read. The model then finds the lowest-cost plan those requirements allow.</li>
+					<li><strong>Run and debug.</strong> The solver stops at the first error it finds, so ten conflicts can mean ten rounds of fix-and-rerun. Finding the real cause, rather than the rule the solver happened to flag, is most of the work.</li>
+					<li><strong>Sanity-check.</strong> A run that succeeds isn't necessarily a run that's right. I compare the output with what actually happened, and I follow up any warnings about rules the solver couldn't apply.</li>
+					<li><strong>Deliver.</strong> The results go to the people who use them, with the reasoning behind anything surprising. If a rule needs rethinking, it goes on the list for the next Align.</li>
+				</ol>
+
+
+				<p>A shorter cycle skips Align. It reuses the agreed rules with updated inputs, so most of its time goes into running, debugging and checking.</p>
+
+				<figure class="figure">
+					<svg class="diagram flow" viewBox="0 0 440 412" role="img" aria-labelledby="flow-title flow-desc" data-reveal>
+						<title id="flow-title">How a run goes</title>
+						<desc id="flow-desc">The agreed rules and the latest inputs go into the solver, which minimises total cost. If the run fails, the solver stops at the first error, which is fixed before a rerun. When the run succeeds, the output is sanity-checked against actual results and the solver's warnings, then the results are delivered.</desc>
+
+						<!-- tokens, drawn under the boxes: five fix-and-rerun rounds, then the successful run on to delivery -->
+						<circle class="token token-loop" r="5"/>
+						<circle class="token token-done" r="5"/>
+
+						<g class="step" style="--i:0">
+							<g class="node"><rect x="12" y="12" width="200" height="56" rx="16"/><text class="label" x="112" y="36" text-anchor="middle">Constraints</text><text class="sub" x="112" y="56" text-anchor="middle">Agreed rules</text></g>
+							<g class="node"><rect x="228" y="12" width="200" height="56" rx="16"/><text class="label" x="328" y="36" text-anchor="middle">Inputs</text><text class="sub" x="328" y="56" text-anchor="middle">Latest figures</text></g>
+						</g>
+
+						<g class="step" style="--i:1">
+							<path class="link draw" pathLength="1" d="M112 68 V84 Q112 92 120 92 H152 V110"/>
+							<path class="link draw" pathLength="1" d="M328 68 V84 Q328 92 320 92 H152"/>
+							<path class="head" d="M146 109 L152 115 L158 109"/>
+						</g>
+
+						<g class="step" style="--i:2">
+							<g class="node"><rect x="12" y="118" width="280" height="56" rx="16"/><text class="label" x="152" y="142" text-anchor="middle">Solver</text><text class="sub" x="152" y="162" text-anchor="middle">Minimises total cost</text></g>
+						</g>
+
+						<!-- fix-and-rerun loop -->
+						<g class="step loop" style="--i:3">
+							<path class="link draw" pathLength="1" d="M262 174 V200"/>
+							<path class="head" d="M256 199 L262 205 L268 199"/>
+							<text class="link-label" x="270" y="193">Fails</text>
+							<g class="node"><rect x="228" y="207" width="200" height="36" rx="18"/><text class="label" x="328" y="230" text-anchor="middle">Fix and rerun</text></g>
+							<text class="link-label" x="328" y="264" text-anchor="middle">Until it runs cleanly</text>
+						</g>
+						<g class="step loop" style="--i:4">
+							<path class="link draw" pathLength="1" d="M412 207 V158 Q412 146 400 146 H300"/>
+							<path class="head" d="M299 140 L293 146 L299 152"/>
+							<text class="link-label" x="356" y="138" text-anchor="middle">Rerun</text>
+						</g>
+
+						<g class="step" style="--i:5">
+							<path class="link draw" pathLength="1" d="M152 174 V278"/>
+							<path class="head" d="M146 277 L152 283 L158 277"/>
+							<text class="link-label" x="144" y="232" text-anchor="end">Succeeds</text>
+							<g class="node"><rect x="12" y="286" width="280" height="56" rx="16"/><text class="label" x="152" y="310" text-anchor="middle">Sanity-check</text><text class="sub" x="152" y="330" text-anchor="middle">Actuals and warnings</text></g>
+						</g>
+
+						<g class="step" style="--i:6">
+							<path class="link draw" pathLength="1" d="M152 342 V362"/>
+							<path class="head" d="M146 361 L152 367 L158 361"/>
+							<g class="node"><rect x="12" y="370" width="280" height="36" rx="18"/><text class="label" x="152" y="393" text-anchor="middle">Deliver results</text></g>
+						</g>
+					</svg>
+					<figcaption>The highlighted loop is fix-and-rerun: the solver stops at the first error it finds.</figcaption>
+				</figure>
+			</div>
+		</article>
+
+		<nav class="more" aria-labelledby="more-title">
+			<h2 id="more-title" class="more-title">More case studies</h2>
+			<ul class="more-list">
+				<li class="case">
+					<!-- Cover: total volume splits between two suppliers, most of it to A. Qualitative, no figures. -->
+					<div class="case-cover" aria-hidden="true">
+						<svg class="cover-art" viewBox="0 0 320 120" focusable="false">
+							<path class="cv-a" pathLength="1" d="M136 56 C184 56 192 38 240 38 H272" stroke-width="12"/>
+							<path class="cv-b" pathLength="1" d="M136 66 C184 66 192 86 240 86 H272" stroke-width="4"/>
+							<path class="cv-trunk" pathLength="1" d="M48 60 H136" stroke-width="16"/>
+						</svg>
+					</div>
+					<p class="case-type">Decision</p>
+					<h3 class="case-title"><a href="cheapest-answer.html">The cheapest plan nobody could afford</a></h3>
+					<p class="case-line">An invented example of a common trap: the cheapest plan the rules allow relies on a supplier that can't deliver it, and how I'd choose a plan the business can run.</p>
+					<span class="case-arrow" aria-hidden="true">→</span>
+				</li>
+				<li class="case">
+					<!-- Cover: one supplier given different shares in two linked process steps. Qualitative, no figures. -->
+					<div class="case-cover" aria-hidden="true">
+						<svg class="cover-art" viewBox="0 0 320 120" focusable="false">
+							<rect class="cv-box" pathLength="1" x="118" y="20" width="32" height="80" rx="4"/>
+							<rect class="cv-box" pathLength="1" x="170" y="20" width="32" height="80" rx="4"/>
+							<rect class="cv-fill" x="118" y="52" width="32" height="48" rx="4"/>
+							<rect class="cv-fill" x="170" y="76" width="32" height="24" rx="4"/>
+							<line class="cv-chord" x1="150" y1="52" x2="170" y2="76"/>
+						</svg>
+					</div>
+					<p class="case-type">In progress</p>
+					<h3 class="case-title"><a href="dependency-conflict-or-typo.html">Catch the conflicts before the solver does</a></h3>
+					<p class="case-line">An AI tool that checks the constraint list before the solver runs, so fewer runs fail on conflicts that were already in the list.</p>
+					<span class="case-arrow" aria-hidden="true">→</span>
+				</li>
+			</ul>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>© 2026 Hugo Cheong</p>
+			<a href="../index.html#case-studies">All case studies</a>
+		</div>
+	</footer>
+</body>
+</html>

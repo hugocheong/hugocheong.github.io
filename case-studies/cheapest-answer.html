@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>The cheapest plan nobody could afford · Hugo Cheong</title>
+	<meta name="description" content="Why a cost-minimising model can pick a plan nobody can deliver, using an invented example: how to find the rule that stopped describing reality, check a quick fix before agreeing to it, and choose a plan the business can run.">
+	<link rel="canonical" href="https://hugocheong.github.io/case-studies/cheapest-answer.html">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#222221" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://hugocheong.github.io/case-studies/cheapest-answer.html">
+	<meta property="og:title" content="The cheapest plan nobody could afford">
+	<meta property="og:description" content="An optimiser is only as good as the constraints that describe reality.">
+	<meta property="og:image" content="https://hugocheong.github.io/images/og.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Hugo Cheong, Business Process Analyst in semiconductor operations, Singapore. The cheapest sourcing plan isn't always one the business can run.">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+	<script>(function(r){r.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t)}catch(e){}try{if("IntersectionObserver"in window&&matchMedia("(prefers-reduced-motion: no-preference)").matches){r.classList.add("motion");setTimeout(function(){if(!window.revealReady)r.classList.remove("motion")},3000)}}catch(e){}})(document.documentElement)</script>
+	<link rel="stylesheet" href="../assets/css/site.css">
+	<script src="../assets/js/theme.js" defer></script>
+	<script src="../assets/js/reveal.js" defer></script>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<header class="site-header">
+		<div class="wrap">
+			<a class="site-name" href="../index.html">Hugo Cheong</a>
+			<nav class="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="../index.html#experience">Experience</a></li>
+					<li><a href="../index.html#about">About</a></li>
+					<li><a href="../index.html#case-studies" aria-current="true">Case studies</a></li>
+					<li><a class="button primary" href="mailto:hugocheongjk@gmail.com">Email me</a></li>
+				</ul>
+			</nav>
+			<!-- Sun and moon icons: Phosphor Icons, regular weight (phosphoricons.com, MIT licence) -->
+			<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
+				<svg class="icon icon-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>
+				<svg class="icon icon-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
+			</button>
+		</div>
+	</header>
+
+	<main id="main" class="wrap">
+		<article class="article">
+			<header class="article-head fade-in">
+				<p class="crumbs"><a href="../index.html#case-studies"><span aria-hidden="true">←</span>Case studies</a><span aria-hidden="true">·</span><span>Decision</span></p>
+				<h1>The cheapest plan nobody could afford</h1>
+				<p class="dek">Any cost-minimising model can pick a plan that relies on something the business can't deliver. Here's an invented example of how that happens, and how I'd work through it.</p>
+			</header>
+
+			<div class="prose">
+				<p>A cost-minimising model does one thing very well: it finds the cheapest plan the rules allow. Usually, that's the plan the business wants. When it isn't, I look at the rules before I look at the solver.</p>
+
+				<p>The example below is invented to show the pattern. It's a common trap in constrained optimisation, and the way of working applies to any planning model.</p>
+
+				<p>Take two suppliers that can do the same work: a main one and an alternative. The alternative has limited capacity, so there's a rule limiting it.</p>
+
+				<p>However, the rule only caps one slice of the volume, not all of it. While the main supplier is the cheaper option, that gap never matters. The solver has no reason to send volume anywhere else, so nobody notices.</p>
+
+				<p>Once relative prices shift and the alternative becomes cheaper, the solver does exactly what it's built to do. It sends the alternative most of the volume, through the part the rule doesn't cover. The plan is the cheapest on paper, but the business can't run it.</p>
+
+				<figure class="figure">
+					<svg class="diagram plans" viewBox="0 0 360 192" role="img" aria-labelledby="plans-title plans-desc" data-reveal>
+						<title id="plans-title">The cheapest plan, and the better choice</title>
+						<desc id="plans-desc">Possible plans placed by cost, cheapest on the left. The plans the rules allow reach further toward the cheap end than the plans the business can actually run. The solver's cheapest plan sits in that gap, so the business can't run it. The better choice is the cheapest plan the business can run, and the distance between the two is the extra cost.</desc>
+
+						<!-- drawn first, so the line passes under the row title -->
+						<g class="step" style="--i:3">
+							<path class="guide guide-cheap draw" pathLength="1" d="M36 50 V160"/>
+							<text class="gap-label" x="46" y="112.5">Can't run</text>
+						</g>
+						<g class="step" style="--i:0">
+							<text class="row-title" x="20" y="22">Plans the rules allow</text>
+							<rect class="band-rules" x="20" y="32" width="320" height="24" rx="12"/>
+						</g>
+						<g class="step" style="--i:1">
+							<circle class="dot dot-cheap" cx="36" cy="44" r="6"/>
+							<text class="dot-label" x="50" y="48.5">Cheapest plan</text>
+						</g>
+						<g class="step" style="--i:2">
+							<text class="row-title" x="20" y="86">Plans the business can run</text>
+							<rect class="band-real grow" x="140" y="96" width="200" height="24" rx="12"/>
+						</g>
+						<g class="step" style="--i:4">
+							<circle class="dot dot-chosen" cx="152" cy="108" r="6"/>
+							<text class="dot-label" x="166" y="112.5">Better choice</text>
+							<path class="guide guide-chosen draw" pathLength="1" d="M152 114 V160"/>
+						</g>
+						<g class="step" style="--i:5">
+							<line class="axis" x1="20" y1="160" x2="340" y2="160"/>
+							<path class="cost draw" pathLength="1" d="M36 160 H152"/>
+							<text class="cost-label" x="94" y="150" text-anchor="middle">The extra cost</text>
+							<text class="axis-label" x="20" y="182">← Cheaper</text>
+							<text class="axis-label" x="340" y="182" text-anchor="end">Costs more →</text>
+						</g>
+					</svg>
+					<figcaption>Plans placed by cost, cheapest on the left. The cheapest plan the rules allowed sat in the part the rule didn't describe.</figcaption>
+				</figure>
+
+				<p>So the first thing I look for isn't a bug in the model. It's a rule that was written for the conditions at the time and has quietly stopped describing what's true. Rules like that stay hidden until conditions change.</p>
+
+				<p>Now suppose the cap collides with another rule: a minimum share in a linked process step. The solver can't satisfy both, so the run fails.</p>
+
+				<p>Neither rule is wrong on its own. Each one made sense when it was set. The failure is in how they interact, so that's where I look first, rather than at whichever rule the solver happens to flag.</p>
+
+				<p>A quick fix is tempting: lower the minimum slightly, since only a small quantity is missing.</p>
+
+				<p>Before agreeing to a fix like that, I check one thing: is the minimum measured on the total quantity, or on each slice of the volume separately? If it's measured slice by slice, a small cut might not resolve the conflict at all. If it's measured on the total, it will.</p>
+
+				<p>That check matters because a fix can look right against the wording of a rule and still fail against the way the model measures it.</p>
+
+				<p>With the fix in place, the plan shifts volume back to the main supplier, the more expensive one. That's a deliberate trade-off: a higher cost in exchange for a plan that's feasible and delivered on time.</p>
+
+				<p>It isn't the ideal outcome, and I'd rather say so plainly than present it as optimal. Knowingly spending more should be written down, not buried.</p>
+
+				<p>So the last step is to bring the alternative supplier's capacity back as an open item: confirm what the supplier can actually take, then decide whether the rules describe that properly or just cap one slice of it.</p>
+
+				<figure class="figure">
+					<svg class="diagram decide" viewBox="0 0 440 400" role="img" aria-labelledby="decide-title decide-desc" data-reveal>
+						<title id="decide-title">How I work through a plan the business can't run</title>
+						<desc id="decide-desc">Five steps in order. A conflict is found: two rules can't both hold. Check how the rule is measured: on the total, or slice by slice. Choose a fix the business can run, even if it isn't the cheapest plan. Log what it costs, so the trade-off is on record. Revisit it when the rules are next reviewed.</desc>
+
+						<g class="step" style="--i:0">
+							<g class="node"><rect x="20" y="12" width="400" height="56" rx="16"/><text x="220" y="37" text-anchor="middle"><tspan class="num">1</tspan><tspan class="label" dx="7">Conflict found</tspan></text><text class="sub" x="220" y="57" text-anchor="middle">Two rules can't both hold</text></g>
+						</g>
+						<g class="step" style="--i:1">
+							<path class="link draw" pathLength="1" d="M220 68 V86"/>
+							<path class="head" d="M214 85 L220 91 L226 85"/>
+							<g class="node"><rect x="20" y="92" width="400" height="56" rx="16"/><text x="220" y="117" text-anchor="middle"><tspan class="num">2</tspan><tspan class="label" dx="7">Check how the rule is measured</tspan></text><text class="sub" x="220" y="137" text-anchor="middle">On the total, or slice by slice?</text></g>
+						</g>
+						<g class="step" style="--i:2">
+							<path class="link draw" pathLength="1" d="M220 148 V166"/>
+							<path class="head" d="M214 165 L220 171 L226 165"/>
+							<g class="node"><rect x="20" y="172" width="400" height="56" rx="16"/><text x="220" y="197" text-anchor="middle"><tspan class="num">3</tspan><tspan class="label" dx="7">Choose a fix we can run</tspan></text><text class="sub" x="220" y="217" text-anchor="middle">Even if it isn't the cheapest plan</text></g>
+						</g>
+						<g class="step" style="--i:3">
+							<path class="link draw" pathLength="1" d="M220 228 V246"/>
+							<path class="head" d="M214 245 L220 251 L226 245"/>
+							<g class="node"><rect x="20" y="252" width="400" height="56" rx="16"/><text x="220" y="277" text-anchor="middle"><tspan class="num">4</tspan><tspan class="label" dx="7">Log what it costs</tspan></text><text class="sub" x="220" y="297" text-anchor="middle">So the trade-off is on record</text></g>
+						</g>
+						<g class="step loop" style="--i:4">
+							<path class="link draw" pathLength="1" d="M220 308 V326"/>
+							<path class="head" d="M214 325 L220 331 L226 325"/>
+							<g class="node"><rect x="20" y="332" width="400" height="56" rx="16"/><text x="220" y="357" text-anchor="middle"><tspan class="num">5</tspan><tspan class="label" dx="7">Revisit it</tspan></text><text class="sub" x="220" y="377" text-anchor="middle">When the rules are next reviewed</text></g>
+						</g>
+					</svg>
+					<figcaption>How I work through it. The last step is the one that's easiest to skip, so it's highlighted.</figcaption>
+				</figure>
+
+				<p>The point is that an optimiser is only as good as the constraints that describe reality. Much of the job isn't finding the optimal answer. It's choosing which imperfect answer is acceptable, being clear about what it costs, and making sure that trade-off gets revisited rather than forgotten.</p>
+			</div>
+		</article>
+
+		<nav class="more" aria-labelledby="more-title">
+			<h2 id="more-title" class="more-title">More case studies</h2>
+			<ul class="more-list">
+				<li class="case">
+					<!-- Cover: the five-step cycle with its shorter-cycle shortcut. -->
+					<div class="case-cover" aria-hidden="true">
+						<svg class="cover-art" viewBox="0 0 320 120" focusable="false">
+							<circle class="cv-line" cx="160" cy="60" r="38" pathLength="1" transform="rotate(-90 160 60)"/>
+							<line class="cv-chord" x1="131" y1="48.3" x2="189" y2="48.3"/>
+							<circle class="cv-dot" cx="160" cy="22" r="6"/>
+							<circle class="cv-dot" cx="196.1" cy="48.3" r="6"/>
+							<circle class="cv-dot" cx="182.3" cy="90.7" r="6"/>
+							<circle class="cv-dot" cx="137.7" cy="90.7" r="6"/>
+							<circle class="cv-dot" cx="123.9" cy="48.3" r="6"/>
+						</svg>
+					</div>
+					<p class="case-type">Process</p>
+					<h3 class="case-title"><a href="sourcing-cycle.html">Every department agrees. The solver is the last one I have to convince.</a></h3>
+					<p class="case-line">How agreed decisions become rules a model can solve, and why a successful run still gets checked.</p>
+					<span class="case-arrow" aria-hidden="true">→</span>
+				</li>
+				<li class="case">
+					<!-- Cover: one supplier given different shares in two linked process steps. Qualitative, no figures. -->
+					<div class="case-cover" aria-hidden="true">
+						<svg class="cover-art" viewBox="0 0 320 120" focusable="false">
+							<rect class="cv-box" pathLength="1" x="118" y="20" width="32" height="80" rx="4"/>
+							<rect class="cv-box" pathLength="1" x="170" y="20" width="32" height="80" rx="4"/>
+							<rect class="cv-fill" x="118" y="52" width="32" height="48" rx="4"/>
+							<rect class="cv-fill" x="170" y="76" width="32" height="24" rx="4"/>
+							<line class="cv-chord" x1="150" y1="52" x2="170" y2="76"/>
+						</svg>
+					</div>
+					<p class="case-type">In progress</p>
+					<h3 class="case-title"><a href="dependency-conflict-or-typo.html">Catch the conflicts before the solver does</a></h3>
+					<p class="case-line">An AI tool that checks the constraint list before the solver runs, so fewer runs fail on conflicts that were already in the list.</p>
+					<span class="case-arrow" aria-hidden="true">→</span>
+				</li>
+			</ul>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>© 2026 Hugo Cheong</p>
+			<a href="../index.html#case-studies">All case studies</a>
+		</div>
+	</footer>
+</body>
+</html>

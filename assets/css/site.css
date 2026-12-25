@@ -1,0 +1,1638 @@
+/* Hugo Cheong, site styles.
+   Plain CSS, mobile first. One container on every page, system type,
+   light and dark themes.
+
+   House rules:
+   - Spacing: the 4px scale below (--space-1 to --space-9) is the only source
+     for margin, padding and gap.
+   - Type: one family (the system stack) and one ramp (--text-*), with line
+     heights as tokens (--lh-*). Weights 400, 600 and 700 only.
+   - Corner radius: --radius (16px) for surfaces and images, --radius-pill for
+     buttons and other controls. Chart bars and legend keys use --radius-mark
+     (4px), a data-mark spec rather than a UI radius.
+   - Elevation: tonal layers, no drop shadows, blur or glass. The page is --bg;
+     surfaces sit on it in --surface with a 1px hairline, a light top edge and a
+     fine grain. Charts always sit on --bg, the surface their colours were
+     validated on.
+   - Motion: every animation explains something or gives feedback. Charts,
+     diagrams and case covers draw in once as they scroll into view
+     (reveal.js), and a token makes one pass through the sourcing diagrams to
+     show which way the work flows. Hovers fade a state layer in, nudge arrows
+     and play a small move on the case cover; presses scale to 0.98, and the theme switch
+     cross-fades. Only transform, opacity, stroke-dashoffset and the token's
+     offset-distance animate.
+     Reduced motion gets the final state with no movement, and without
+     JavaScript nothing starts hidden. */
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --bg: #fcfcfb;
+  --surface: #f4f4f1;
+  --surface-hover: #ededea;
+  --ink: #161615;
+  --ink-2: #52514e;
+  --ink-3: #6b6a65;
+  --line-strong: #c3c2b7;
+  --accent: #1c5cab;
+  --accent-strong: #104281;
+  --tint: 8%;
+  --tint-hover: 12%;
+  /* Chart series: colour-blind validated on #fcfcfb and #1a1a19. Data, not accent. */
+  --series-a: #2a78d6;
+  --series-b: #eb6834;
+  --accent-surface: color-mix(in srgb, var(--accent) var(--tint), var(--bg));
+  --accent-surface-hover: color-mix(in srgb, var(--accent) var(--tint-hover), var(--bg));
+
+  /* Depth: hairlines, the light top edge of a surface, the hover state layer
+     and a fine grain (dark specks here, light specks in dark mode). */
+  --hairline: color-mix(in srgb, var(--ink) 10%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+  --edge: rgb(255 255 255 / 0.7);
+  --state: color-mix(in srgb, var(--ink) 5%, transparent);
+  --img-tone: none;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* Type */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-xs: 0.8125rem;                                  /* 13px  diagram labels */
+  --text-sm: 0.9375rem;                                  /* 15px  nav, buttons, labels, captions */
+  --text-base: 1.0625rem;                                /* 17px  body */
+  --text-md: 1.25rem;                                    /* 20px  subheads, standfirst */
+  --text-lg: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem);    /* 28-36px  section and page titles */
+  --text-xl: clamp(2rem, 1.25rem + 2.4vw, 3.125rem);     /* 32-50px  hero headline, key numbers */
+  --text-display: clamp(4.5rem, 2rem + 7vw, 8.5rem);     /* 72-136px  featured number */
+  --lh-display: 1;
+  --lh-heading: 1.1;
+  --lh-title: 1.3;
+  --lh-ui: 1.5;
+  --lh-body: 1.7;
+  --track-tight: -0.035em;
+  --track-heading: -0.022em;
+  --track-title: -0.012em;
+  --track-small: 0.01em;
+
+  /* Space: 4px scale */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 6rem;     /* 96px */
+
+  /* Layout */
+  --container: 72rem;
+  --measure: 42rem;
+  --gutter: var(--space-4);
+  --tap: 2.75rem;                       /* 44px minimum tap target */
+  --header-h: calc(2 * var(--tap));     /* phones: two rows */
+
+  /* Radius */
+  --radius: 16px;
+  --radius-pill: 999px;
+  --radius-mark: 4px;
+
+  /* Motion: interactions 150-500ms. Chart and diagram draw-ins run about
+     1-1.6s, and the diagram tokens' single pass a few seconds after that.
+     --ease-out grows bars (quick start, long settle, no overshoot);
+     --ease-draw draws lines and moves tokens, like a pen starting and
+     stopping. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 150ms;
+  --dur-hover: 200ms;
+  --dur-theme: 300ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1a19;
+    --surface: #222221;
+    --surface-hover: #2a2a28;
+    --ink: #f3f3f0;
+    --ink-2: #c3c2b7;
+    --ink-3: #9d9c94;
+    --line-strong: #4a4a46;
+    --accent: #86b6ef;
+    --accent-strong: #b7d3f6;
+    --tint: 12%;
+    --tint-hover: 16%;
+    --series-a: #2a78d6;
+    --series-b: #eb6834;
+    --edge: rgb(255 255 255 / 0.05);
+    --state: color-mix(in srgb, var(--ink) 6%, transparent);
+    --img-tone: brightness(0.88);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 -.045'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a19;
+  --surface: #222221;
+  --surface-hover: #2a2a28;
+  --ink: #f3f3f0;
+  --ink-2: #c3c2b7;
+  --ink-3: #9d9c94;
+  --line-strong: #4a4a46;
+  --accent: #86b6ef;
+  --accent-strong: #b7d3f6;
+  --tint: 12%;
+  --tint-hover: 16%;
+  --series-a: #2a78d6;
+  --series-b: #eb6834;
+  --edge: rgb(255 255 255 / 0.05);
+  --state: color-mix(in srgb, var(--ink) 6%, transparent);
+  --img-tone: brightness(0.88);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 -.045'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: var(--space-5);
+    --header-h: var(--space-8);
+  }
+}
+
+/* Base */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: var(--lh-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+strong { font-weight: 600; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(-1 * var(--space-8));
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.skip-link:focus { top: var(--space-2); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+section[id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+
+/* Buttons: filled pills. Primary is ink; secondary sits one step off its background. */
+
+.button {
+  --button-bg: var(--surface-hover);
+  --button-bg-hover: color-mix(in srgb, var(--ink) 12%, var(--bg));
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--button-bg);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button.primary {
+  --button-bg: var(--ink);
+  --button-bg-hover: var(--ink-2);
+  color: var(--bg);
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--button-bg-hover);
+  opacity: 0;
+}
+
+.button:focus-visible::before { opacity: 1; }
+
+@media (hover: hover) {
+  .button:hover::before { opacity: 1; }
+}
+
+/* Header: solid tinted bar, fixed height, the same on every page */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--hairline);
+}
+
+.site-header .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: var(--tap) var(--tap);
+  grid-template-areas:
+    "name theme"
+    "nav  nav";
+  align-items: center;
+  column-gap: var(--space-4);
+  height: var(--header-h);
+}
+
+.site-name {
+  grid-area: name;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+  text-decoration: none;
+}
+
+/* Company name: quieter secondary text. On phones the name has a row to itself, so it
+   fits; between 48em and 64em the name shares a row with the nav, so it is hidden there. */
+.site-name { white-space: nowrap; }
+
+.site-name-org {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .site-name-org { display: none; }
+}
+
+.site-nav { grid-area: nav; }
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.site-nav a:not(.button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding-inline: var(--space-1);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Nav underline: drawn in from the left on hover and focus, and always shown
+   (in ink) for the section you're in. */
+.site-nav a:not(.button)::after {
+  content: "";
+  position: absolute;
+  left: var(--space-1);
+  right: var(--space-1);
+  top: calc(50% + 0.85em);
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.site-nav a[aria-current]::after { transform: none; }
+
+.site-nav .button { padding-inline: var(--space-4); }
+
+.site-name:focus-visible,
+.site-nav a:not(.button):focus-visible { color: var(--accent); }
+
+.site-nav a:not(.button):focus-visible::after { transform: none; }
+
+@media (hover: hover) {
+  .site-name:hover,
+  .site-nav a:not(.button):hover { color: var(--accent); }
+
+  .site-nav a:not(.button):hover::after { transform: none; }
+}
+
+/* Theme toggle: one icon button (moon in light mode, sun in dark mode). Which icon
+   shows follows the active theme in CSS, so it is right from the first paint;
+   theme.js keeps aria-pressed in step. */
+
+.theme-toggle {
+  grid-area: theme;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface-hover);
+  opacity: 0;
+}
+
+html:not(.js) .theme-toggle { display: none; }
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.icon-sun { display: none; }
+
+:root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+  :root:not([data-theme="light"]) .icon-sun { display: block; }
+}
+
+.theme-toggle:focus-visible { color: var(--accent); }
+.theme-toggle:focus-visible::before { opacity: 1; }
+
+@media (hover: hover) {
+  .theme-toggle:hover { color: var(--accent); }
+  .theme-toggle:hover::before { opacity: 1; }
+}
+
+@media (min-width: 48em) {
+  .site-header .wrap {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: var(--header-h);
+    grid-template-areas: "name nav theme";
+    column-gap: var(--space-5);
+  }
+
+  .site-nav ul {
+    justify-content: flex-end;
+    gap: var(--space-4);
+  }
+
+  .site-nav .button { padding-inline: var(--space-5); }
+}
+
+/* Short screens (phones in landscape): the bar scrolls away instead of sticking. */
+@media (max-height: 32em) {
+  .site-header { position: static; }
+  section[id] { scroll-margin-top: var(--space-4); }
+}
+
+/* Sections */
+
+main { display: block; }
+
+.section { padding-top: var(--space-8); }
+
+.section-title {
+  font-size: var(--text-lg);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-heading);
+}
+
+.section-intro {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+}
+
+.prose {
+  max-width: var(--measure);
+  line-height: var(--lh-body);
+}
+
+.prose > * + * { margin-top: var(--space-4); }
+
+.prose ul,
+.prose ol { padding-left: var(--space-5); }
+
+.prose li::marker { color: var(--ink-3); }
+
+@media (min-width: 48em) {
+  .section { padding-top: var(--space-9); }
+}
+
+/* Home: hero */
+
+.hero { padding-top: var(--space-7); }
+
+.hero-id {
+  color: var(--ink-3);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--lh-ui);
+}
+
+.hero-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-title {
+  margin-top: var(--space-4);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-tight);
+  text-wrap: pretty;
+}
+
+.hero-body {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.hero-sub {
+  max-width: 36ch;
+  margin-top: var(--space-5);
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+}
+
+/* The hero figure is two tonal layers: the chart on --bg (its validated
+   surface) above a tinted caption strip that carries the link. */
+.hero-fig {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.hero-fig-art { padding: var(--space-4); }
+
+.hero-fig figcaption {
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--hairline);
+  background-color: var(--surface);
+  background-image: var(--grain);
+}
+
+.hero-fig figcaption::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--state);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-fig-note {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--lh-ui);
+}
+
+.hero-fig-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  color: var(--ink);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  text-decoration: none;
+}
+
+.hero-fig-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.hero-fig:has(:focus-visible) { border-color: var(--hairline-strong); }
+.hero-fig:has(:focus-visible) figcaption::before { opacity: 1; }
+
+@media (hover: hover) {
+  .hero-fig:hover { border-color: var(--hairline-strong); }
+  .hero-fig:hover figcaption::before { opacity: 1; }
+}
+
+@media (min-width: 48em) {
+  .hero { padding-top: var(--space-8); }
+  .hero-fig-art { padding: var(--space-5); }
+  .hero-title { text-wrap: balance; }
+}
+
+@media (min-width: 56em) {
+  .hero-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+.arrow {
+  flex: none;
+  color: var(--accent);
+  font-size: var(--text-md);
+  line-height: var(--lh-display);
+}
+
+/* Home: experience */
+
+.xp {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.xp-item + .xp-item { margin-top: var(--space-7); }
+
+.xp-when {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--track-small);
+}
+
+.xp-role {
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+  letter-spacing: var(--track-title);
+}
+
+.xp-org,
+.xp-summary { color: var(--ink-2); }
+
+.xp-points {
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-5);
+  list-style-type: disc;
+}
+
+.xp-points li + li { margin-top: var(--space-2); }
+
+.xp-points li::marker { color: var(--ink-3); }
+
+/* Inline links: a quiet underline that firms up (colour and weight) on hover. */
+.xp-points a {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.xp-points a:focus-visible {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+@media (hover: hover) {
+  .xp-points a:hover {
+    color: var(--accent-strong);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (min-width: 48em) {
+  .xp-item {
+    grid-template-columns: 10rem minmax(0, var(--measure));
+    column-gap: var(--space-6);
+    align-items: baseline;
+  }
+}
+
+/* Cards: case studies. The heading link stretches over the whole card. Each
+   card opens with a cover: a small drawing of the case on --bg. */
+
+.cases {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.case {
+  --pad-x: var(--space-5);
+  --pad-y: var(--space-5);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--pad-y) var(--pad-x);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: var(--grain);
+  box-shadow: inset 0 1px 0 var(--edge);
+  color: var(--ink);
+}
+
+.case::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--state);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.case-cover {
+  margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) var(--space-5);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg);
+}
+
+.case-cover svg {
+  width: 100%;
+  height: clamp(6.5rem, 5rem + 6vw, 8.5rem);
+}
+
+.cover-art .cv-line { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.cover-art .cv-trunk { fill: none; stroke: var(--line-strong); stroke-linecap: round; }
+.cover-art .cv-a { fill: none; stroke: var(--series-a); stroke-linecap: round; }
+.cover-art .cv-b { fill: none; stroke: var(--series-b); stroke-linecap: round; }
+.cover-art .cv-dot { fill: var(--bg); stroke: var(--ink-3); stroke-width: 2; }
+.cover-art .cv-chord { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+.cover-art .cv-box { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.cover-art .cv-fill { fill: var(--accent); }
+
+.case-type {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--track-small);
+}
+
+.case-stat {
+  margin-top: var(--space-5);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.case-stat > span { display: block; }
+
+.case-num {
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-title {
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+  letter-spacing: var(--track-title);
+}
+
+.case-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.case-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.case-line {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.case-arrow {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  color: var(--accent);
+  font-size: var(--text-md);
+  line-height: var(--lh-display);
+}
+
+.case:has(:focus-visible)::before { opacity: 1; }
+
+@media (hover: hover) {
+  .case:hover::before { opacity: 1; }
+}
+
+.case-featured {
+  --pad-y: var(--space-6);
+  background-color: var(--accent-surface);
+}
+
+.case-featured::before { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+
+.case-featured .case-title {
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-heading);
+}
+
+.case-featured .case-line {
+  max-width: 34rem;
+  margin-top: var(--space-3);
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+}
+
+/* Focus ring on the card, not on the stretched link text. */
+@supports selector(:has(*)) {
+  .case .case-title a:focus-visible,
+  .hero-fig .hero-fig-link:focus-visible { outline: none; }
+
+  .case:has(.case-title a:focus-visible),
+  .hero-fig:has(.hero-fig-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: 48em) {
+  .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-featured { grid-column: 1 / -1; }
+  .case,
+  .case-featured {
+    --pad-x: var(--space-6);
+    --pad-y: var(--space-6);
+  }
+}
+
+/* Wide screens: the featured card's cover moves to a full-height column on the right. */
+@media (min-width: 64em) {
+  .case-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--space-7);
+  }
+
+  .case-featured > :not(.case-cover) { grid-column: 1; }
+
+  .case-featured .case-cover {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: flex;
+    align-items: center;
+    margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) calc(-1 * var(--pad-y)) 0;
+    border-bottom: 0;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .case-featured .case-cover svg { height: auto; }
+
+  .case-featured .case-arrow { align-self: end; justify-self: start; }
+}
+
+/* Home: projects, a media list with 3:2 thumbnails in a hairline frame */
+
+.projects {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-inline: calc(-1 * var(--space-3));
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface);
+  opacity: 0;
+}
+
+.project:focus-visible::before { opacity: 1; }
+
+@media (hover: hover) {
+  .project:hover::before { opacity: 1; }
+}
+
+.project-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Hairline drawn inside the frame, over the photo, so light photos keep an edge. */
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  pointer-events: none;
+}
+
+.project img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--img-tone);
+}
+
+/* Project thumbnails are small charts of each project's own result, drawn on
+   --bg like the case covers. Too small for labels, so the card text carries
+   the numbers and the drawing stays decorative (aria-hidden).
+   TikTok: 120 cells for the 1,922 claim videos in the test set, one outlined
+   for the 16 missed (both 0.83%). Cyclistic: share of rides, then minutes per
+   ride, subscribers against casual riders, each pair scaled to its own
+   maximum. Traffic: fitted against actual daily traffic for 121 road
+   sections, with the diagonal as a perfect fit, both axes on a square-root
+   scale because traffic is heavily skewed. */
+.pj-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+}
+
+.pj-art .pj-a { fill: var(--series-a); }
+.pj-art .pj-b { fill: var(--series-b); }
+.pj-art .pj-gap { fill: var(--bg); }
+.pj-art .pj-miss { fill: none; stroke: var(--series-b); stroke-width: 1; }
+.pj-art .pj-base { stroke: var(--line-strong); stroke-width: 1; }
+.pj-art .pj-diag { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 2; }
+.pj-art .pj-dots { fill: var(--series-a); fill-opacity: 0.75; }
+
+.project-title {
+  font-size: var(--text-base);
+  line-height: var(--lh-title);
+}
+
+.project-line {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+}
+
+.project-repo {
+  display: inline-flex;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.arrow-out { display: inline-block; }
+
+@media (min-width: 48em) {
+  .project { grid-template-columns: 8rem minmax(0, 1fr); }
+}
+
+/* Home: about and say hi */
+
+/* About opens on Hugo's belief, set as a lead in the reading column, with
+   the rest of the section as ordinary prose beneath it. No portrait: the
+   lead's size and the space around it carry the section. */
+.about-lead {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+  color: var(--ink);
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+  letter-spacing: var(--track-title);
+  text-wrap: pretty;
+}
+
+#about .prose { margin-top: var(--space-6); }
+
+@media (min-width: 48em) {
+  #about .prose { margin-top: var(--space-7); }
+}
+
+.panel {
+  --button-2-bg: var(--bg);
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-7) var(--space-5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: var(--grain);
+  box-shadow: inset 0 1px 0 var(--edge);
+}
+
+.panel .prose { margin-top: var(--space-4); }
+
+.panel .button:not(.primary) {
+  --button-bg: var(--button-2-bg);
+  --button-bg-hover: var(--surface-hover);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button-icon {
+  width: var(--tap);
+  padding-inline: 0;
+}
+
+/* Icon-only buttons: the glyph sits a step larger than the theme toggle's. */
+.button-icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (min-width: 48em) {
+  .panel { padding: var(--space-8) var(--space-7); }
+}
+
+/* Case-study pages */
+
+.article { padding-top: var(--space-7); }
+
+.article-head,
+.article .prose { max-width: var(--measure); }
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.crumbs a:focus-visible { color: var(--accent-strong); }
+
+@media (hover: hover) {
+  .crumbs a:hover { color: var(--accent-strong); }
+}
+
+.article-head h1 {
+  margin-top: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-heading);
+}
+
+.dek {
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  font-style: italic;
+  line-height: var(--lh-title);
+}
+
+.article .prose { margin-top: var(--space-6); }
+
+.article .prose > * + * { margin-top: var(--space-5); }
+
+.article .prose h2 {
+  margin-top: var(--space-7);
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+  letter-spacing: var(--track-title);
+}
+
+.article .prose h2 + * { margin-top: var(--space-3); }
+
+.article .prose li + li { margin-top: var(--space-3); }
+
+.more { padding-top: var(--space-8); }
+
+.more-title {
+  font-size: var(--text-md);
+  line-height: var(--lh-title);
+  letter-spacing: var(--track-title);
+}
+
+.more-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .article { padding-top: var(--space-8); }
+  .more { padding-top: var(--space-9); }
+  .more-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Figures */
+
+.article .prose > .figure { margin-block: var(--space-6); }
+
+.figure {
+  max-width: var(--measure);
+  margin: var(--space-6) 0;
+}
+
+.figure figcaption {
+  margin-top: var(--space-4);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--lh-ui);
+}
+
+.figure figcaption p { margin-top: var(--space-2); }
+
+.chart-label {
+  display: block;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+}
+
+.chart-note {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-ui);
+}
+
+/* Diagrams: inline SVG, labels in the page font. They scale down on phones,
+   so their labels step up a size there to stay readable. */
+
+.diagram {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.diagram text { font-family: var(--font); }
+.diagram .node rect { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.5; }
+.diagram .node .num { fill: var(--ink-3); font-size: var(--text-xs); font-weight: 600; }
+.diagram .node .label { fill: var(--ink); font-size: var(--text-sm); font-weight: 600; }
+.diagram .node .sub { fill: var(--ink-3); font-size: var(--text-xs); }
+.diagram .link { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.diagram .head { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .link-label { fill: var(--ink-3); font-size: var(--text-xs); font-weight: 600; }
+.diagram .loop .link,
+.diagram .loop .head { stroke: var(--accent); stroke-width: 2; }
+.diagram .loop .link-label { fill: var(--accent); }
+.diagram .loop .node rect { stroke: var(--accent); }
+
+.cycle .ring { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.cycle .chev { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cycle .chord { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; }
+.cycle .chord-head { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cycle .chord-label { fill: var(--accent); font-size: var(--text-xs); font-weight: 600; }
+
+@media (max-width: 30em) {
+  .diagram .node .label { font-size: var(--text-base); }
+  .diagram .node .num,
+  .diagram .node .sub,
+  .diagram .link-label,
+  .cycle .chord-label { font-size: var(--text-sm); }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--lh-ui);
+}
+
+.legend li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.prose .legend { padding-left: 0; }
+.article .prose .legend li + li { margin-top: 0; }
+
+/* Keys are empty boxes aligned on the text baseline; the line sits near x-height. */
+.key {
+  flex: none;
+  display: inline-block;
+  width: 1.25rem;
+}
+
+.key.solid { height: 0.32em; border-top: 2px solid var(--line-strong); }
+.key.dashed { height: 0.32em; border-top: 2px dashed var(--accent); }
+.key.swatch { width: 0.75rem; height: 0.75rem; border-radius: var(--radius-mark); }
+.key.open { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.key.accent { background: var(--accent); }
+
+/* Diagram: the cheapest plan against the better choice (home hero and the
+   cheapest-answer case study). No values: plans sit on a cost line, cheapest
+   on the left. The two plans use the validated chart pair, orange for the
+   cheapest and blue for the one the business can run. */
+
+.diagram.plans { max-width: 26rem; }
+
+.plans .row-title { fill: var(--ink); font-size: var(--text-sm); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+.plans .dot-label,
+.plans .cost-label { fill: var(--ink); font-size: var(--text-xs); font-weight: 600; }
+.plans .gap-label,
+.plans .axis-label { fill: var(--ink-3); font-size: var(--text-xs); }
+.plans .band-rules { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.plans .band-real { fill: color-mix(in srgb, var(--series-a) 16%, var(--bg)); stroke: var(--series-a); stroke-width: 1.5; }
+.plans .dot { stroke: var(--bg); stroke-width: 2; }
+.plans .dot-cheap { fill: var(--series-b); }
+.plans .dot-chosen { fill: var(--series-a); }
+.plans .guide { fill: none; stroke-width: 1.5; }
+.plans .guide-cheap { stroke: var(--series-b); }
+.plans .guide-chosen { stroke: var(--series-a); }
+.plans .axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.plans .cost { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+
+@media (max-width: 30em) {
+  .plans .row-title { font-size: var(--text-base); }
+  .plans .dot-label,
+  .plans .cost-label,
+  .plans .gap-label,
+  .plans .axis-label { font-size: var(--text-sm); }
+}
+
+/* Chart: 4 of 9 errors (dependency case study). One square per error. */
+
+.units {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+  max-width: 30rem;
+}
+
+.unit {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-mark);
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+}
+
+.unit-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.units-label {
+  padding-top: var(--space-2);
+  border-top: 2px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--lh-ui);
+}
+
+.units-label.is-hit {
+  grid-column: 1 / 5;
+  border-top-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.units-label.is-rest { grid-column: 5 / 10; }
+
+/* Footer */
+
+.site-footer {
+  margin-top: var(--space-9);
+  padding-block: var(--space-5) var(--space-7);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  min-height: var(--tap);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+}
+
+.site-footer a:focus-visible { color: var(--ink); }
+
+@media (hover: hover) {
+  .site-footer a:hover { color: var(--ink); }
+}
+
+/* Diagram tokens only show while they travel (motion section below). */
+.diagram .token { fill: var(--accent); opacity: 0; }
+
+/* Press feedback that works everywhere: the state layer shows the instant a
+   control is pressed, on touch screens (no hover) and with reduced motion,
+   where the press scale below never runs. */
+.button:active::before,
+.theme-toggle:active::before,
+.project:active::before,
+.case:has(.case-title a:active)::before,
+.hero-fig:has(.hero-fig-link:active) figcaption::before { opacity: 1; }
+
+/* Motion. Everything below needs (prefers-reduced-motion: no-preference).
+   Draw-in starting states also need the .motion class, which the inline
+   script in each page's <head> adds only when JavaScript runs, reduced
+   motion is off and IntersectionObserver exists; reveal.js then adds .is-in
+   to each [data-reveal] block as it scrolls into view. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hierarchy: the hero or page title settles in once at load. */
+  .fade-in { animation: fade-rise 600ms var(--ease-out) both; }
+
+  @keyframes fade-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Feedback: state layers fade, arrows nudge toward where the link goes,
+     underlines draw in, presses scale. */
+  .button::before,
+  .theme-toggle::before,
+  .case::before,
+  .project::before,
+  .hero-fig figcaption::before {
+    transition: opacity var(--dur-hover) ease;
+  }
+
+  .button,
+  .case,
+  .project,
+  .hero-fig,
+  .theme-toggle,
+  .site-nav a:not(.button)::after,
+  .case-arrow,
+  .hero-fig .arrow,
+  .arrow-out,
+  .crumbs a > span,
+  .project img,
+  .project .pj-art {
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+
+  .button:active,
+  .project:active,
+  .theme-toggle:active,
+  .case:has(.case-title a:active),
+  .hero-fig:has(.hero-fig-link:active) {
+    transform: scale(0.98);
+    transition-duration: var(--dur-press);
+  }
+
+  .case:has(:focus-visible) .case-arrow,
+  .hero-fig:has(:focus-visible) .arrow { transform: translateX(4px); }
+  .project:focus-visible .arrow-out { transform: translate(2px, -2px); }
+  .crumbs a:focus-visible > span { transform: translateX(-3px); }
+
+  @media (hover: hover) {
+    .case:hover .case-arrow,
+    .hero-fig:hover .arrow { transform: translateX(4px); }
+    .project:hover .arrow-out { transform: translate(2px, -2px); }
+    .project:hover img,
+    .project:hover .pj-art { transform: scale(1.04); }
+    .crumbs a:hover > span { transform: translateX(-3px); }
+  }
+
+  /* Theme switch: the page cross-fades (a view transition, opacity only) and
+     the incoming icon turns in, so the button visibly caused the change. */
+  html.theme-vt::view-transition-old(root),
+  html.theme-vt::view-transition-new(root) {
+    animation-duration: var(--dur-theme);
+    animation-timing-function: ease;
+  }
+
+  html.theme-switching .theme-toggle .icon { animation: icon-in var(--dur-theme) var(--ease-out); }
+
+  /* Case covers: hovering or focusing a card plays a small move that says
+     what the case is about. The fork's branches lean toward the arrow, the
+     cycle turns one step, and the dashed link between mismatched shares
+     marches along. */
+  .cover-art .cv-a,
+  .cover-art .cv-b { transition: transform 400ms var(--ease-out); }
+
+  .cover-art .cv-dot {
+    transform-box: view-box;
+    transform-origin: 160px 60px;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .cover-art .cv-chord { transition: stroke-dashoffset 500ms var(--ease-out); }
+
+  .case:has(:focus-visible) .cv-a,
+  .case:has(:focus-visible) .cv-b { transform: translateX(6px); }
+  .case:has(:focus-visible) .cv-dot { transform: rotate(72deg); }
+  .case:has(:focus-visible) .cv-chord { stroke-dashoffset: -18; }
+
+  @media (hover: hover) {
+    .case:hover .cv-a,
+    .case:hover .cv-b { transform: translateX(6px); }
+    .case:hover .cv-dot { transform: rotate(72deg); }
+    .case:hover .cv-chord { stroke-dashoffset: -18; }
+  }
+
+  @keyframes icon-in {
+    from { opacity: 0; transform: rotate(-60deg) scale(0.6); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Draw-ins: screen only, so printing always shows the finished charts.
+   Bars and bands grow with --ease-out; lines draw with --ease-draw. Steps arrive in reading order, so each chart
+   tells its story in the order the case study does. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Cheapest plan against the better choice, in the order the case study
+     tells it: the plans the rules allow and the cheapest of them, then the
+     plans the business can run, growing in from the expensive end and
+     stopping short. The cheapest plan's line drops through the gap, the
+     chosen plan appears, and the cost line draws the difference between
+     them. Finishes by about 1.6s. */
+  .motion .diagram.plans[data-reveal] { --step: 210ms; }
+
+  .motion .plans[data-reveal] .grow {
+    transform-box: fill-box;
+    transform-origin: right center;
+    transition: transform 700ms var(--ease-out) calc(var(--i, 0) * var(--step));
+  }
+
+  .motion .plans[data-reveal]:not(.is-in) .grow { transform: scaleX(0.2); }
+
+  /* The decision steps arrive one after another, a little slower than the
+     sourcing diagrams, so each step reads before the next. */
+  .motion .diagram.decide[data-reveal] { --step: 240ms; }
+
+  /* 4 of 9: the nine errors appear one by one, then the four dependency
+     conflicts fill from the bottom up, and the labels name the two groups. */
+  .motion .units[data-reveal] .unit {
+    transition: opacity 300ms ease calc(var(--i, 0) * 70ms), transform 400ms var(--ease-out) calc(var(--i, 0) * 70ms);
+  }
+
+  .motion .units[data-reveal] .unit-fill {
+    transform-origin: center bottom;
+    transition: transform 500ms var(--ease-out) calc(750ms + var(--i, 0) * 90ms);
+  }
+
+  .motion .units[data-reveal] .units-label {
+    transition: opacity 300ms ease 1150ms, transform 400ms var(--ease-out) 1150ms;
+  }
+
+  .motion .units[data-reveal]:not(.is-in) .unit { opacity: 0; transform: scale(0.8); }
+  .motion .units[data-reveal]:not(.is-in) .unit-fill { transform: scaleY(0); }
+  .motion .units[data-reveal]:not(.is-in) .units-label { opacity: 0; transform: translateY(4px); }
+
+  /* Diagrams reveal step by step in reading order: each .step rises in after
+     the one before (--i sets its place, --step the beat); connector lines
+     draw along their path as their step arrives. The cycle's ring draws
+     clockwise from Align at a steady pace, reaching each node as it appears. */
+  .motion .diagram[data-reveal] { --step: 150ms; }
+
+  .motion .diagram[data-reveal] .step {
+    transition: opacity 420ms ease calc(var(--i, 0) * var(--step)), transform 520ms var(--ease-out) calc(var(--i, 0) * var(--step));
+  }
+
+  .motion .diagram[data-reveal] .fade { transition: opacity 420ms ease calc(var(--i, 0) * var(--step)); }
+
+  .motion .diagram[data-reveal] .draw {
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset 500ms var(--ease-draw) calc(var(--i, 0) * var(--step));
+  }
+
+  .motion .diagram[data-reveal] .ring {
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset calc(var(--step) * 6.36) linear;
+  }
+
+  .motion .diagram[data-reveal]:not(.is-in) .step { opacity: 0; transform: translateY(8px); }
+  .motion .diagram[data-reveal]:not(.is-in) .fade { opacity: 0; }
+  .motion .diagram[data-reveal]:not(.is-in) .draw,
+  .motion .diagram[data-reveal]:not(.is-in) .ring { stroke-dashoffset: 1; }
+
+  /* Tokens: one pass each, then they rest hidden under a box. In the cycle,
+     a token goes once round the ring, clockwise, starting and ending under
+     Align. In the run flow, a token goes round fix-and-rerun five times,
+     then the run succeeds and a token carries on through the sanity-check
+     to delivery. */
+  .motion .cycle.is-in .orbit {
+    transform-box: view-box;
+    transform-origin: 220px 172px;
+    animation: orbit 1800ms var(--ease-draw) calc(var(--step) * 6.36 + 250ms) both;
+  }
+
+  @keyframes orbit {
+    from { opacity: 1; transform: rotate(0deg); }
+    to { opacity: 1; transform: rotate(360deg); }
+  }
+
+  @supports (offset-path: path("M0 0")) {
+    .motion .flow .token { offset-rotate: 0deg; }
+    .motion .flow .token-loop { offset-path: path("M262 146 V225 H412 V158 Q412 146 400 146 Z"); }
+    .motion .flow .token-done { offset-path: path("M152 146 V388"); }
+    .motion .flow.is-in .token-loop { animation: travel 750ms var(--ease-draw) 1500ms 5 both; }
+    .motion .flow.is-in .token-done { animation: travel 1000ms var(--ease-draw) 5400ms both; }
+
+    @keyframes travel {
+      from { opacity: 1; offset-distance: 0%; }
+      to { opacity: 1; offset-distance: 100%; }
+    }
+  }
+
+  /* Case covers draw in like the charts: the fork's trunk then its two
+     branches, the cycle's ring with each step as the ring reaches it, and
+     the two share boxes before their fills rise. */
+  .motion .case-cover .cv-trunk,
+  .motion .case-cover .cv-line,
+  .motion .case-cover .cv-box {
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset 600ms var(--ease-draw);
+  }
+
+  .motion .case-cover .cv-line { transition-duration: 800ms; transition-timing-function: linear; }
+
+  .motion .case-cover .cv-a,
+  .motion .case-cover .cv-b {
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset 700ms var(--ease-draw) 450ms, transform 400ms var(--ease-out);
+  }
+
+  .motion .case-cover .cv-dot {
+    transition: opacity 300ms ease var(--d, 0ms), transform 500ms var(--ease-out);
+  }
+
+  .motion .case-cover .cv-dot:nth-of-type(3) { --d: 160ms; }
+  .motion .case-cover .cv-dot:nth-of-type(4) { --d: 320ms; }
+  .motion .case-cover .cv-dot:nth-of-type(5) { --d: 480ms; }
+  .motion .case-cover .cv-dot:nth-of-type(6) { --d: 640ms; }
+
+  .motion .case-cover .cv-chord {
+    transition: opacity 300ms ease 800ms, stroke-dashoffset 500ms var(--ease-out);
+  }
+
+  .motion .case-cover .cv-fill {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: transform 500ms var(--ease-out) 450ms;
+  }
+
+  .motion .case-cover .cv-fill + .cv-fill { transition-delay: 600ms; }
+
+  .motion .case-cover:not(.is-in) .cv-trunk,
+  .motion .case-cover:not(.is-in) .cv-line,
+  .motion .case-cover:not(.is-in) .cv-box,
+  .motion .case-cover:not(.is-in) .cv-a,
+  .motion .case-cover:not(.is-in) .cv-b { stroke-dashoffset: 1.05; } /* just past 1, so round caps leave no dot */
+  .motion .case-cover:not(.is-in) .cv-dot,
+  .motion .case-cover:not(.is-in) .cv-chord { opacity: 0; }
+  .motion .case-cover:not(.is-in) .cv-fill { transform: scaleY(0); }
+
+  /* Project thumbnails draw in the same way: the cell rows and bars rise one
+     after another, and the scatter's dots fade in after its diagonal. */
+  .motion .pj-art .pj-row,
+  .motion .pj-art .pj-miss,
+  .motion .pj-art .pj-dots {
+    transition: opacity 500ms ease;
+    transition-delay: calc(var(--i, 0) * 50ms);
+  }
+  .motion .pj-art .pj-miss { transition-delay: 600ms; }
+  .motion .pj-art .pj-dots { transition-delay: 300ms; }
+  .motion .pj-art .pj-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: transform 800ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+  .motion .pj-art:not(.is-in) .pj-row,
+  .motion .pj-art:not(.is-in) .pj-miss,
+  .motion .pj-art:not(.is-in) .pj-dots { opacity: 0; }
+  .motion .pj-art:not(.is-in) .pj-bar { transform: scaleY(0); }
+}

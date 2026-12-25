@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Catch the conflicts before the solver does · Hugo Cheong</title>
+	<meta name="description" content="Work in progress: an AI tool that checks a sourcing model's constraints before the solver runs, and the rulebook of conflict types it checks against.">
+	<link rel="canonical" href="https://hugocheong.github.io/case-studies/dependency-conflict-or-typo.html">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#222221" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://hugocheong.github.io/case-studies/dependency-conflict-or-typo.html">
+	<meta property="og:title" content="Catch the conflicts before the solver does">
+	<meta property="og:description" content="The solver shows one problem per run. Many of them are already in the constraint list before it starts.">
+	<meta property="og:image" content="https://hugocheong.github.io/images/og.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Hugo Cheong, Business Process Analyst in semiconductor operations, Singapore. The cheapest sourcing plan isn't always one the business can run.">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+	<script>(function(r){r.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t)}catch(e){}try{if("IntersectionObserver"in window&&matchMedia("(prefers-reduced-motion: no-preference)").matches){r.classList.add("motion");setTimeout(function(){if(!window.revealReady)r.classList.remove("motion")},3000)}}catch(e){}})(document.documentElement)</script>
+	<link rel="stylesheet" href="../assets/css/site.css">
+	<script src="../assets/js/theme.js" defer></script>
+	<script src="../assets/js/reveal.js" defer></script>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<header class="site-header">
+		<div class="wrap">
+			<a class="site-name" href="../index.html">Hugo Cheong</a>
+			<nav class="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="../index.html#experience">Experience</a></li>
+					<li><a href="../index.html#about">About</a></li>
+					<li><a href="../index.html#case-studies" aria-current="true">Case studies</a></li>
+					<li><a class="button primary" href="mailto:hugocheongjk@gmail.com">Email me</a></li>
+				</ul>
+			</nav>
+			<!-- Sun and moon icons: Phosphor Icons, regular weight (phosphoricons.com, MIT licence) -->
+			<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
+				<svg class="icon icon-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>
+				<svg class="icon icon-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
+			</button>
+		</div>
+	</header>
+
+	<main id="main" class="wrap">
+		<article class="article">
+			<header class="article-head fade-in">
+				<p class="crumbs"><a href="../index.html#case-studies"><span aria-hidden="true">←</span>Case studies</a><span aria-hidden="true">·</span><span>In progress</span></p>
+				<h1>Catch the conflicts before the solver does</h1>
+				<p class="dek">The solver stops at the first problem it finds, so one list can take several rounds of fix and rerun. I'm building an AI tool that checks the constraint list before the run, and writing the rulebook it checks against (in progress, October 2026).</p>
+			</header>
+
+			<div class="prose">
+				<p><strong>The problem.</strong> A sourcing model runs on a list of constraints that users put together from what the business needs. The solver stops at the first error it finds and reports only that one, so a list with five conflicts can mean five failed runs before one succeeds. Many of those failures are preventable, because the conflict is already sitting in the list before the run starts.</p>
+
+				<p><strong>The idea.</strong> Check the list before the solver does. I'm building an AI tool that reads the constraints a user plans to run and flags the ones that will clash. To do that reliably, it needs a rulebook: a definition of each conflict type and the conditions that identify it in the list.</p>
+
+				<p><strong>Why dependency conflicts.</strong> The rulebook covers several conflict types, such as duplicate constraints, but <strong>dependency conflicts</strong> are the reason I started building the tool. A dependency conflict is when the same supplier is given different shares in two linked process steps. It can come from a simple input mistake, or from the data itself, such as a later step needing more or less than the earlier step can supply. Either way, it takes up a large share of debugging time. I reviewed the failure emails a colleague had received and checked what I found with that colleague. Dependency conflicts accounted for <strong>4 of the 9 errors</strong>.</p>
+
+				<figure class="figure">
+					<div class="units" role="img" aria-labelledby="units-desc" data-reveal>
+						<span class="unit" style="--i:0"><span class="unit-fill" style="--i:0"></span></span>
+						<span class="unit" style="--i:1"><span class="unit-fill" style="--i:1"></span></span>
+						<span class="unit" style="--i:2"><span class="unit-fill" style="--i:2"></span></span>
+						<span class="unit" style="--i:3"><span class="unit-fill" style="--i:3"></span></span>
+						<span class="unit" style="--i:4"></span>
+						<span class="unit" style="--i:5"></span>
+						<span class="unit" style="--i:6"></span>
+						<span class="unit" style="--i:7"></span>
+						<span class="unit" style="--i:8"></span>
+						<span class="units-label is-hit">4 of 9: dependency conflicts</span>
+						<span class="units-label is-rest">Other errors</span>
+						<p id="units-desc" hidden>Of the 9 errors reviewed, 4 were dependency conflicts, the most common type.</p>
+					</div>
+					<figcaption>One square for each error I reviewed.</figcaption>
+				</figure>
+
+				<p><strong>Writing the rulebook.</strong> The tool's main job is to surface as many potential dependency conflicts as it can before the constraints are loaded into the solver. Each conflict type in the rulebook is written as a test case with:</p>
+				<ul>
+					<li>a <strong>case number</strong>, so every flag can be traced back to the rule behind it</li>
+					<li><strong>why the run fails</strong>, stated in business terms</li>
+					<li><strong>what it looks like in the list</strong>, the conditions the tool checks the constraints against</li>
+				</ul>
+
+				<p><strong>What a clean result means.</strong> If nothing in the list matches a documented conflict type, the tool says so. It doesn't say the run will succeed. A clean result only means none of the known conflicts are present, and I'd rather the tool say that plainly than give false confidence.</p>
+
+				<p><strong>What I'm measuring.</strong> How many rounds of fix and rerun a run takes before it succeeds, before and after the tool. The goal is fewer rounds, by catching the preventable conflicts before the first run. I'll update this case study with real numbers after rollout. The rulebook doesn't depend on any one AI tool, so it can move with the work if the tool changes.</p>
+			</div>
+		</article>
+
+		<nav class="more" aria-labelledby="more-title">
+			<h2 id="more-title" class="more-title">More case studies</h2>
+			<ul class="more-list">
+				<li class="case">
+					<!-- Cover: total volume splits between two suppliers, most of it to A. Qualitative, no figures. -->
+					<div class="case-cover" aria-hidden="true">
+						<svg class="cover-art" viewBox="0 0 320 120" focusable="false">
+							<path class="cv-a" pathLength="1" d="M136 56 C184 56 192 38 240 38 H272" stroke-width="12"/>
+							<path class="cv-b" pathLength="1" d="M136 66 C184 66 192 86 240 86 H272" stroke-width="4"/>
+							<path class="cv-trunk" pathLength="1" d="M48 60 H136" stroke-width="16"/>
+						</svg>
+					</div>
+					<p class="case-type">Decision</p>
+					<h3 class="case-title"><a href="cheapest-answer.html">The cheapest plan nobody could afford</a></h3>
+					<p class="case-line">An invented example of a common trap: the cheapest plan the rules allow relies on a supplier that can't deliver it, and how I'd choose a plan the business can run.</p>
+					<span class="case-arrow" aria-hidden="true">→</span>
+				</li>
+				<li class="case">
+					<!-- Cover: the five-step cycle with its shorter-cycle shortcut. -->
+					<div class="case-cover" aria-hidden="true">
+						<svg class="cover-art" viewBox="0 0 320 120" focusable="false">
+							<circle class="cv-line" cx="160" cy="60" r="38" pathLength="1" transform="rotate(-90 160 60)"/>
+							<line class="cv-chord" x1="131" y1="48.3" x2="189" y2="48.3"/>
+							<circle class="cv-dot" cx="160" cy="22" r="6"/>
+							<circle class="cv-dot" cx="196.1" cy="48.3" r="6"/>
+							<circle class="cv-dot" cx="182.3" cy="90.7" r="6"/>
+							<circle class="cv-dot" cx="137.7" cy="90.7" r="6"/>
+							<circle class="cv-dot" cx="123.9" cy="48.3" r="6"/>
+						</svg>
+					</div>
+					<p class="case-type">Process</p>
+					<h3 class="case-title"><a href="sourcing-cycle.html">Every department agrees. The solver is the last one I have to convince.</a></h3>
+					<p class="case-line">How agreed decisions become rules a model can solve, and why a successful run still gets checked.</p>
+					<span class="case-arrow" aria-hidden="true">→</span>
+				</li>
+			</ul>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>© 2026 Hugo Cheong</p>
+			<a href="../index.html#case-studies">All case studies</a>
+		</div>
+	</footer>
+</body>
+</html>
